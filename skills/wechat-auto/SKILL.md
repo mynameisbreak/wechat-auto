@@ -1,12 +1,18 @@
 ---
 name: wechat-auto
-description: 通过本地 MCP 服务器 wechat_auto（mcp__wechat_auto__*）操作 Windows 版微信：读会话/消息、发文字、发文件、撤回、查通讯录/群成员/资料、导出与统计。需要微信已登录且窗口可见（UIA 树可用）；默认不抢前台，微信在前台时动作会被守卫拦截。
+description: 通过本地 MCP 服务器 wechat_auto（工具名 wechat_auto_*）操作 Windows 版微信：读会话/消息、发文字、发文件、撤回、查通讯录/群成员/资料、导出与统计。需要微信已登录且窗口可见（UIA 树可用）；默认不抢前台，微信在前台时动作会被守卫拦截。
 ---
 
 # WeChat Auto（微信后台自动化）
 
-本机项目：`D:/codenote/wechat_auto`（Python 3.13 解释器 + `uiautomation` / `frida`）。
-MCP 服务器：`src/wechat_auto/mcp_server.py`（stdio，零第三方依赖），在 DSH 的 `cordis.patch.yml` 中注册为 `serverName: wechat_auto`，工具名前缀 `mcp__wechat_auto__`。
+MCP 服务器：`src/wechat_auto/mcp_server.py`（stdio，仅标准库，Windows 上依赖 `uiautomation` / `comtypes` 操作微信界面）。
+安装与配置见仓库 README；MCP 启动命令：
+
+```powershell
+python -u -m wechat_auto.mcp_server --config <仓库目录>/config.toml
+```
+
+或在仓库根目录直接 `python -u src/wechat_auto/mcp_server.py --config <仓库目录>/config.toml`（不装包也能跑）。
 
 ## 硬约束
 
@@ -49,8 +55,7 @@ MCP 服务器：`src/wechat_auto/mcp_server.py`（stdio，零第三方依赖）�
 
 ## 相关文件
 
-- 服务器：`D:/codenote/wechat_auto/src/wechat_auto/mcp_server.py`
-- 服务层：`D:/codenote/wechat_auto/src/wechat_auto/services.py`
-- 配置：`D:/codenote/wechat_auto/config.example.toml`（`allow.chats` 白名单）
-- 状态与历史：`D:/codenote/wechat_auto/STATUS.md`
-- 命令行等价物：`python -m wechat_auto.cli -c config.example.toml <cmd>`
+- 服务器：`src/wechat_auto/mcp_server.py`
+- 服务层：`src/wechat_auto/services.py`
+- 配置示例：`config.example.toml`（`allow.chats` 白名单）
+- 命令行等价物：`python -m wechat_auto.cli -c config.toml <cmd>`

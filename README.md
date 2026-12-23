@@ -136,7 +136,43 @@ tools/                 历史探针脚本（排障参考）
 | `未找到可见的撤回菜单项` | 检查气泡位置、所属方、消息时效及菜单结构；未找到不代表超时 |
 | `focus_unchanged=False` | 光标或前台句柄发生变化，检查是否还原过窗口或手动切换了前台 |
 
-## 9. 测试
+## 9. MCP 服务器与 Skill
+
+`src/wechat_auto/mcp_server.py` 把同一套 `Service` 暴露成 MCP 工具（stdio，JSON-RPC 2.0，零第三方依赖）：
+
+```powershell
+python -u -m wechat_auto.mcp_server --config <仓库目录>/config.toml
+# 不装包：python -u src/wechat_auto/mcp_server.py --config config.toml
+```
+
+工具（11 个）：`wechat_auto_doctor`、`wechat_auto_sessions`、`wechat_auto_read`、`wechat_auto_send_text`、`wechat_auto_send_file`、`wechat_auto_recall`、`wechat_auto_contacts`、`wechat_auto_members`、`wechat_auto_profile`、`wechat_auto_export`、`wechat_auto_stats`。
+`--dry-run` 可让整个服务器默认只做检查。
+
+### WorkBuddy
+
+1. 在 `~/.workbuddy/mcp.json`（Windows：`C:\Users\<你>\.workbuddy\mcp.json`）写入：
+
+```json
+{
+  "mcpServers": {
+    "wechat_auto": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["-u", "-m", "wechat_auto.mcp_server", "--config", "D:/codenote/wechat_auto/config.toml"],
+      "env": { "PYTHONPATH": "D:/codenote/wechat_auto/src" }
+    }
+  }
+}
+```
+
+2. 把 `skills/wechat-auto/` 整个目录复制到 `~/.workbuddy/skills/wechat-auto/`。
+3. 重启 WorkBuddy，新会话里问「有哪些 wechat_auto 工具」验证。
+
+### DSH
+
+在 profile 的 `cordis.patch.yml` 里注册同一个 `command`/`args`（serverName 用 `wechat_auto`），再把 `skills/wechat-auto/` 复制到 `~/.dsh/skills/`。
+
+## 10. 测试
 
 ```powershell
 $env:PYTHONPATH="src"

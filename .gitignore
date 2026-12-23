@@ -1,0 +1,22 @@
+# 本地配置（复制 config.example.toml 后改）
+config.toml
+
+# 运行数据：数据库、导出的通讯录/消息、临时文件（含个人聊天内容）
+data/
+logs/
+guard.log
+guard.err
+STATUS.md
+wechat-test-*.txt
+
+# 探针导出的微信界面快照
+tools/*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/

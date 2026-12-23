@@ -1,0 +1,64 @@
+# wechat-auto 配置示例 —— 复制成 config.toml 后按需修改
+
+[wechat]
+hwnd = 0                                  # 0 = 自动发现主窗口
+py_exe = ""                               # 留空用当前解释器
+
+[behavior]
+guard_foreground = true                   # 微信在前台时暂停会干扰的动作
+no_activate = true                        # 显示/点击时不抢前台（SW_SHOWNOACTIVATE）
+offscreen = true                          # no_activate 时把窗口挪出屏幕，用户完全看不到
+frida_guard = true                        # 装了 frida 时，在微信进程内拦掉它自己的前台激活
+switch_settle_ms = 320                    # 切会话后等渲染
+restore_after_read = true                 # 读完切回原会话
+read_limit = 60
+verify_timeout_ms = 4000
+verify_poll_ms = 120
+force_unlock_after_s = 30.0               # 守卫锁最长持有时间
+
+[allow]
+# 只允许对白名单里的会话发消息，避免误发
+chats = ["文件传输助手"]
+
+[files]
+mode = "background"                       # background | auto | foreground
+dialog_timeout_ms = 2500
+verify_timeout_ms = 20000
+max_files = 9
+max_total_mb = 200
+
+[reply]
+enabled = true
+interval_s = 5.0
+cooldown_s = 60
+max_per_chat_per_day = 200
+quiet_hours = [23, 8]                     # [23:00, 08:00) 免打扰
+
+[[reply.rules]]
+id = "greet"
+match = "keyword"
+keywords = ["你好", "在吗", "hi"]
+reply = "你好，我在，稍后回复你～"
+priority = 10
+cooldown_s = 120
+
+[[reply.rules]]
+id = "ping"
+match = "regex"
+regex = "^ping\\b"
+reply = "pong"
+priority = 5
+
+[[reply.rules]]
+id = "fallback"
+match = "always"
+reply = "收到，我看一下。"
+priority = -10
+
+[store]
+path = "data/wechat_auto.db"
+keep_days = 30
+
+[log]
+level = "INFO"
+file = "logs/wechat_auto.log"
